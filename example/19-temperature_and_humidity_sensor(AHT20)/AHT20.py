@@ -39,9 +39,12 @@ class AHT20(object):
         -1: "偏冷", 0: "舒适", 1: "偏热", 2: "偏干燥", 3: "偏潮湿",
     }
 
-    def __init__(self):
-        """初始化 AHT20 传感器实例，配置 I2C 通信。"""
-        self._i2c = I2C(I2C.I2C0, I2C.STANDARD_MODE)
+    def __init__(self , i2c_no=I2C.I2C1):
+        """初始化 AHT20 传感器实例，配置 I2C 通信。
+            通过i2c_no去传参 
+            EG800Z 用 I2C1，EC800M/X 用 I2C0
+        """
+        self._i2c = I2C(i2c_no , I2C.STANDARD_MODE)
         self._addr = 0x38
         self._RESET_CMD = b'\xBA'
         self._INIT_CMD = b'\xE1'

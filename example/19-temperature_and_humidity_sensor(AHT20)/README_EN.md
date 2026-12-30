@@ -25,7 +25,7 @@ Connect the peripheral to the development board one-to-one according to the tabl
 
 | 项目   | 说明                                                         |
 | :----- | :----------------------------------------------------------- |
-| EG800Z | 因引脚定义差异，EG800Z 上 PIN16/PIN17 对应 **I2C1**，例程中的 `I2C0` 需改为 `I2C1` |
+| EG800Z | 因引脚定义差异，EG800Z 上 PIN16/PIN17 对应 **I2C1**，例程中的 i2c_no=I2C.I2C0    后面的I2C.I2C0修改完I2C.I2C1即可 |
 | EC800M | 可直接复用案例，使用**I2C0**                                 |
 
 ```python
@@ -52,8 +52,12 @@ class AHT20(object):
     COMFORT_DRY = 2
     COMFORT_HUMID = 3
 
-    def __init__(self):
-        self._i2c = I2C(I2C.I2C0, I2C.STANDARD_MODE)
+    def __init__(self , i2c_no=I2C.I2C1):
+        """初始化 AHT20 传感器实例，配置 I2C 通信。
+            通过i2c_no去传参 
+            EG800Z 用 I2C1，EC800M/X 用 I2C0
+        """
+        self._i2c = I2C(i2c_no, I2C.STANDARD_MODE)
         self._addr = 0x38
         self._RESET_CMD = b'\xBA'
         self._INIT_CMD = b'\xE1'
